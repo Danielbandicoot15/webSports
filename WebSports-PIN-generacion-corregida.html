@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf6ff">
+  <title>WebSports — Pantalla y Mando (HTML único)</title>
+
+  <style>
+:root{--ink:#153654;--muted:#6d8499;--blue:#43a9f5;--blue-dark:#167ac8;--line:#dcecf8;--glass:rgba(255,255,255,.9);--shadow:0 18px 55px rgba(48,111,160,.12)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink)}body{background:linear-gradient(145deg,#f7fcff 0%,#e9f6ff 55%,#f8fcff 100%)}button{font:inherit}#three-root{position:fixed;inset:0;z-index:0;pointer-events:none}#three-root canvas{width:100%;height:100%;display:block}.topbar{position:fixed;z-index:4;left:0;right:0;top:0;height:68px;padding:0 34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(164,207,237,.45);background:rgba(249,253,255,.7);backdrop-filter:blur(16px)}.brand-mark{display:flex;gap:11px;align-items:center;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.4px}.brand-orbit{width:25px;height:25px;border:3px solid #53b4f4;border-radius:50%;position:relative}.brand-orbit:after{content:'';position:absolute;inset:5px;border-radius:50%;background:#167ac8}.topbar-right{display:flex;align-items:center;gap:9px;color:#6d8499;font-size:12px;font-weight:700}.live-dot{height:8px;width:8px;border-radius:50%;background:#44c486;box-shadow:0 0 0 4px rgba(68,196,134,.13)}.plaza-screen{z-index:1;position:relative;padding:94px 26px 28px;width:min(1140px,calc(100% - 360px));height:100%;display:flex;flex-direction:column;justify-content:center;margin-left:max(25px,calc((100vw - 1200px)/2))}.plaza-heading{margin-bottom:20px}.eyebrow{margin:0 0 5px;color:#68a4ce;font-size:10px;font-weight:800;letter-spacing:2.6px}.plaza-heading h1{font:800 clamp(30px,3vw,42px)/1.08 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-1.5px;margin:0}.plaza-heading h1 span{color:#39a4ed}.subtitle{margin:7px 0 0;color:#6e879d;font-size:13px}.sports-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.sport-card{position:relative;min-height:110px;border:1px solid rgba(201,226,244,.9);border-radius:16px;background:rgba(255,255,255,.83);box-shadow:0 7px 20px rgba(76,132,174,.06);display:grid;grid-template-columns:49px 1fr;grid-template-rows:auto auto 20px;align-content:center;align-items:center;text-align:left;padding:13px 15px;cursor:pointer;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}.sport-card:hover,.sport-card.selected{transform:translateY(-3px);border-color:#65b8f4;box-shadow:0 12px 25px rgba(65,153,213,.16);background:#fff}.sport-card.selected:after{content:'';position:absolute;inset:-3px;border:2px solid #56b5f7;border-radius:19px;pointer-events:none}.sport-icon{grid-row:1/4;display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#eef8ff;font-size:23px}.sport-card strong{font:700 15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.2}.sport-card small{font-size:10px;color:#8094a6;margin-top:3px}.sport-card em{font-size:9px;font-style:normal;font-weight:800;color:#9eb1c0;margin-top:5px}.sport-card.available em{color:#218cce}.plaza-footer{display:flex;justify-content:space-between;gap:14px;color:#8aa0b1;font-size:10px;margin-top:18px}.connect-panel{position:fixed;z-index:3;top:92px;right:26px;width:285px;padding:20px;border:1px solid rgba(195,224,245,.9);border-radius:22px;background:rgba(255,255,255,.88);box-shadow:var(--shadow);backdrop-filter:blur(16px)}.panel-kicker{font-size:9px;font-weight:800;letter-spacing:2px;color:#80a8c6}.connect-panel h2{margin:5px 0 16px;font:700 21px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.room-details{min-width:0}.muted{margin:0 0 9px;color:#7e92a4;font-size:10px;line-height:1.35}.room-code-label{font-size:8px;color:#8ba1b1;font-weight:800;letter-spacing:1.2px}.room-code{font:800 28px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:4px;color:#167ac8;margin:0 0 7px}.secondary-button{border:1px solid #d5e8f6;background:#f6fbff;border-radius:10px;padding:8px 11px;color:#327daF;font-size:10px;font-weight:800;cursor:pointer}.secondary-button:hover{background:#e8f5ff;border-color:#94cef5}.players-list{display:grid;gap:7px;margin-top:17px}.empty-player{color:#9aabba;font-size:11px;padding:12px 0}.player-row{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:11px;background:#f4faff;font-size:11px;font-weight:700}.player-dot{height:9px;width:9px;border-radius:50%;flex:none}.player-row small{margin-left:auto;color:#8ca1b1;font-size:9px}.panel-note{margin-top:13px;padding-top:12px;border-top:1px solid #edf4f9;color:#91a5b4;font-size:9px;line-height:1.45}.remote-pointer{position:fixed;z-index:10;left:0;top:0;width:19px;height:19px;border:3px solid var(--pointer-color);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px color-mix(in srgb,var(--pointer-color) 20%,transparent);pointer-events:none;transition:left .08s linear,top .08s linear}.remote-pointer:after{content:'';position:absolute;width:4px;height:4px;left:50%;top:50%;background:var(--pointer-color);border-radius:50%;transform:translate(-50%,-50%)}.toast{position:fixed;z-index:20;bottom:25px;left:50%;transform:translate(-50%,20px);padding:11px 17px;border-radius:12px;background:#173b61;color:white;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.game-layer{position:fixed;z-index:2;inset:68px 0 0;pointer-events:none}.game-layer>*{pointer-events:auto}.game-topbar{position:absolute;top:16px;left:28px;right:28px;display:flex;align-items:center;gap:17px}.game-topbar h2{font:800 22px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:1px 0}.game-overline{font-size:8px;letter-spacing:1.8px;color:#81a9c5;font-weight:800}.game-player-badge{margin-left:auto;background:#fff;border:1px solid #d8ebf8;border-radius:30px;padding:9px 14px;font-size:11px;font-weight:800;color:#297eB9}.game-hud{position:absolute;top:94px;left:28px;display:flex;gap:9px}.game-hud>div{min-width:105px;border:1px solid rgba(207,229,245,.85);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}.game-hud small{display:block;color:#86a0b4;font-size:8px;letter-spacing:1px;font-weight:800}.game-hud strong{display:block;margin-top:4px;font:800 19px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.game-message{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);padding:11px 17px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid #dcecf8;color:#547a99;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 7px 20px rgba(54,116,157,.08)}.game-help{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);color:#89a0b2;font-size:9px;white-space:nowrap}@media(max-width:1100px){.plaza-screen{width:calc(100% - 340px);margin-left:10px;padding-left:14px;padding-right:14px}.sport-card{min-height:99px;padding:10px}.sport-card strong{font-size:13px}.sport-card small{font-size:9px}.connect-panel{right:14px;width:285px}.plaza-footer{font-size:9px}}@media(max-width:760px){html,body{overflow:auto}.topbar{height:56px;padding:0 16px}.plaza-screen{width:100%;height:auto;min-height:100vh;padding:78px 14px 28px;margin:0;justify-content:flex-start}.plaza-heading h1{font-size:31px}.sports-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sport-card{min-height:94px;grid-template-columns:39px 1fr;padding:9px}.sport-icon{width:33px;height:33px;font-size:19px}.sport-card strong{font-size:12px}.sport-card small{font-size:8px}.connect-panel{position:relative;top:auto;right:auto;width:calc(100% - 28px);margin:0 14px 25px}.plaza-footer{flex-wrap:wrap}.game-hud{top:84px;left:10px;gap:5px}.game-hud>div{min-width:70px;padding:7px}.game-hud strong{font-size:15px}.game-topbar{left:10px;right:10px}.game-message{bottom:42px;font-size:10px}.game-help{font-size:8px;bottom:12px}}
+
+  
+/* Selector de modo compartido */
+.mode-picker{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 5%,#fff 0%,#edf8ff 48%,#deeffc 100%);overflow:auto}
+.picker-card{width:min(760px,100%);padding:clamp(22px,5vw,48px);border:1px solid #d6eafa;border-radius:30px;background:rgba(255,255,255,.88);box-shadow:0 24px 80px rgba(49,113,160,.14);text-align:center;backdrop-filter:blur(18px)}
+.picker-logo{display:flex;align-items:center;justify-content:center;gap:11px;font-size:20px;font-weight:850;margin-bottom:35px}
+.picker-eyebrow{font-size:10px;font-weight:850;letter-spacing:2.5px;color:#75a7c8;margin:0 0 8px}
+.picker-card h1{font-size:clamp(36px,7vw,58px);line-height:.98;letter-spacing:-2px;margin:0;color:#153654}
+.picker-card h1 span{color:#39a4ed}
+.picker-copy{max-width:510px;margin:16px auto 28px;color:#718ba1;font-size:14px;line-height:1.55}
+.mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mode-option{min-height:205px;border:1px solid #d8eafa;border-radius:22px;background:#fff;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#173a59;cursor:pointer;box-shadow:0 8px 26px rgba(63,131,179,.07);transition:transform .18s,border-color .18s,box-shadow .18s}
+.mode-option:hover,.mode-option:focus-visible{transform:translateY(-4px);border-color:#65b8f4;box-shadow:0 15px 32px rgba(65,153,213,.16);outline:none}
+.mode-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:#edf8ff;font-size:34px;margin-bottom:4px}
+.mode-option strong{font-size:22px;font-weight:850}
+.mode-option small{font-size:11px;color:#8298aa;line-height:1.4}
+.mode-cta{font-size:11px;font-weight:850;color:#218bce;margin-top:8px}
+.picker-foot{margin:23px 0 0;color:#91a7b8;font-size:10px;font-weight:700;letter-spacing:.3px}
+.controller-mode{position:fixed;inset:0;z-index:900;overflow:auto;background:linear-gradient(155deg,#f7fcff,#e7f5ff 75%,#f8fcff);color:#173a59;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overscroll-behavior:none;touch-action:manipulation}
+.controller-mode [hidden]{display:none!important}
+.controller-mode .controller-shell{min-height:100svh;width:100%;max-width:540px;margin:0 auto;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);position:relative}
+.controller-mode .join-screen{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:25px 8px}
+.controller-mode .mini-logo{font-size:18px;font-weight:800;margin-bottom:34px;display:flex;align-items:center;gap:9px}
+.controller-mode .mini-logo span{width:20px;height:20px;border:3px solid #52b1ee;border-radius:50%;position:relative}
+.controller-mode .mini-logo span:after{content:'';position:absolute;inset:4px;background:#167ac8;border-radius:50%}
+.controller-mode .eyebrow{font-size:10px;letter-spacing:2.5px;color:#77a9ca;font-weight:800;margin:0 0 8px}
+.controller-mode .join-screen h1{font-size:42px;line-height:.98;font-weight:800;letter-spacing:-1.6px;margin:0 0 15px}
+.controller-mode .join-screen h1 span{color:#39a4ed}
+.controller-mode .join-copy{font-size:13px;line-height:1.5;color:#748da2;max-width:330px;margin:0 0 28px}
+.controller-mode .join-screen label{font-size:10px;font-weight:800;color:#6f899e;margin:13px 0 6px}
+.controller-mode .join-screen input{height:52px;border:1px solid #d5e8f6;border-radius:13px;padding:0 15px;background:#fff;color:#173a59;outline:none;font-size:17px;letter-spacing:3px;width:100%}
+.controller-mode .join-screen input:focus{border-color:#64b8ef;box-shadow:0 0 0 3px #dff2ff}
+.controller-mode .join-screen input#player-name{font-size:14px;letter-spacing:0}
+.controller-mode .primary-button{height:54px;border:0;border-radius:14px;background:#2497e5;color:white;font-weight:800;margin-top:22px;box-shadow:0 8px 20px rgba(36,151,229,.23);cursor:pointer}
+.controller-mode .primary-button:disabled{opacity:.7}
+.controller-mode .join-status{color:#91a4b4;font-size:10px;line-height:1.45;margin-top:13px}
+.controller-mode .join-status.error{color:#c15d5d}
+.controller-mode .remote-screen{min-height:100svh;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column}
+.controller-mode .remote-header{display:flex;align-items:center;justify-content:space-between;gap:7px;height:40px}
+.controller-mode .player-chip{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800}
+.controller-mode .player-chip>span{width:10px;height:10px;border-radius:50%;background:var(--player,#2699f5);box-shadow:0 0 0 4px color-mix(in srgb,var(--player,#2699f5) 17%,transparent)}
+.controller-mode .remote-status{display:flex;align-items:center;gap:6px;color:#7e95a8;font-size:10px;font-weight:700}
+.controller-mode .remote-status span:first-child{width:7px;height:7px;border-radius:50%;background:#e4a34a}
+.controller-mode .remote-status.online span:first-child{background:#43bf86;box-shadow:0 0 0 3px #d9f6e8}
+.controller-mode .battery-label{font-size:9px;color:#8ba0b0}
+.controller-mode .sensor-card{border:1px solid #d9eaf6;background:rgba(255,255,255,.85);border-radius:16px;padding:12px 13px;margin-top:13px;box-shadow:0 6px 18px rgba(62,125,170,.06)}
+.controller-mode .sensor-top{display:flex;justify-content:space-between;align-items:center;color:#86a0b4;font-size:8px;font-weight:800;letter-spacing:1px}
+.controller-mode .sensor-top span:last-child{letter-spacing:0;color:#d09a48}
+.controller-mode .sensor-readings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.controller-mode .sensor-readings>div{border-radius:9px;background:#f4faff;padding:7px 8px}
+.controller-mode .sensor-readings small{display:block;color:#8aa1b3;font-size:9px}
+.controller-mode .sensor-readings strong{font-size:14px;font-weight:700}
+.controller-mode .sensor-actions{display:flex;gap:7px;margin-top:9px}
+.controller-mode .small-button{flex:1;border:1px solid color-mix(in srgb,var(--player,#2699f5) 35%,white);border-radius:9px;background:color-mix(in srgb,var(--player,#2699f5) 9%,white);color:var(--player,#2699f5);height:32px;font-size:10px;font-weight:800;cursor:pointer}
+.controller-mode .small-button.subtle{background:#fff;border-color:#e3edf4;color:#8398aa}
+.controller-mode .remote-main{flex:1;min-height:300px;display:flex;align-items:center;justify-content:space-between;padding:20px 2px 6px;gap:12px}
+.controller-mode .dpad-wrap{display:flex;flex-direction:column;align-items:center;gap:13px}
+.controller-mode .dpad-label{font-size:9px;letter-spacing:1.4px;color:#9aabba;font-weight:800}
+.controller-mode .dpad{width:min(43vw,190px);height:min(43vw,190px);max-width:190px;max-height:190px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px}
+.controller-mode .dpad-btn{border:1px solid #e0edf6;border-radius:12px;background:white;color:#6c8ba4;font-size:19px;box-shadow:0 5px 13px rgba(61,119,160,.1);cursor:pointer}
+.controller-mode .dpad-btn:active,.controller-mode .dpad-btn.pressed{background:color-mix(in srgb,var(--player,#2699f5) 17%,white);color:var(--player,#2699f5);transform:scale(.96)}
+.controller-mode .dpad-btn.up{grid-area:1/2}.controller-mode .dpad-btn.left{grid-area:2/1}.controller-mode .dpad-btn.right{grid-area:2/3}.controller-mode .dpad-btn.down{grid-area:3/2}.controller-mode .dpad-center{grid-area:2/2;border-radius:10px;background:#eaf5fc;box-shadow:inset 0 1px 4px rgba(58,116,157,.08)}
+.controller-mode .ab-wrap{width:46%;height:min(48vw,205px);max-height:205px;position:relative}
+.controller-mode .action-button{position:absolute;border:0;border-radius:50%;font-weight:800;color:#fff;box-shadow:0 9px 18px rgba(42,94,134,.16);touch-action:none;cursor:pointer}
+.controller-mode .button-a{width:min(27vw,112px);height:min(27vw,112px);right:0;top:42%;background:var(--player,#2699f5);transform:translateY(-50%);font-size:25px}
+.controller-mode .button-b{width:min(18vw,75px);height:min(18vw,75px);left:0;top:20%;background:#94aabd;font-size:19px}
+.controller-mode .action-button:active,.controller-mode .action-button.pressed{filter:brightness(.93);transform:scale(.96)}
+.controller-mode .button-a:active,.controller-mode .button-a.pressed{transform:translateY(-50%) scale(.96)}
+.controller-mode .remote-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-bottom:8px}
+.controller-mode .home-button{height:42px;min-width:100px;border:1px solid #dceaf5;border-radius:12px;background:#fff;color:#67839a;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.controller-mode .home-button span{font-size:17px}
+.controller-mode .home-button:active,.controller-mode .home-button.pressed{background:#edf7ff}
+.controller-mode .remote-tip{font-size:9px;color:#8ea2b2;text-align:right;max-width:190px;line-height:1.35}
+.controller-mode .vibration-flash{position:fixed;inset:0;pointer-events:none;background:color-mix(in srgb,var(--player,#2699f5) 16%,transparent);opacity:0}
+.controller-mode .vibration-flash.pulse{animation:controller-pulse .24s ease-out}
+@keyframes controller-pulse{0%{opacity:1}100%{opacity:0}}
+.controller-mode .mode-back{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:12px;z-index:5;border:1px solid #d7e9f6;border-radius:999px;background:#fff;padding:7px 11px;color:#64839c;font-size:10px;font-weight:800}
+@media(max-width:760px){.mode-options{grid-template-columns:1fr}.mode-option{min-height:158px}.picker-card{padding:24px 17px}.controller-mode .remote-main{min-height:270px}}
+@media(min-height:780px){.controller-mode .remote-main{min-height:390px}.controller-mode .dpad{width:190px;height:190px}.controller-mode .ab-wrap{height:205px}.controller-mode .button-a{width:112px;height:112px}.controller-mode .button-b{width:75px;height:75px}}
+
+
+/* PIN numérico de seis cifras para emparejar los mandos. */
+.pin-layout{display:block;width:100%}.pin-card{border:1px solid #dcecf8;border-radius:17px;padding:17px 14px;background:linear-gradient(145deg,#f7fcff,#eaf6ff);text-align:center}.pin-card .room-code-label{font-size:10px;letter-spacing:1.6px}.room-code{font:900 39px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:7px;color:#167ac8;margin:10px 0 12px}.pin-card .muted{font-size:11px;line-height:1.5;margin:0 auto 13px;max-width:230px}.pin-card .secondary-button{font-size:11px;padding:9px 16px}.pin-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.connect-panel{width:300px}.controller-mode .join-screen input#room-input{font:900 28px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:8px;text-align:center}
+@media(max-width:760px){.connect-panel{width:calc(100% - 28px)}.room-code{font-size:35px;letter-spacing:6px}}
+
+/* Fix: los elementos con atributo hidden deben permanecer realmente ocultos. */
+[hidden]{display:none!important}
+.mode-option{position:relative;z-index:2;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+</style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+
+</head>
+<body class="console-page">
+
+  <main id="mode-picker" class="mode-picker">
+    <div class="picker-card">
+      <div class="picker-logo"><span class="brand-orbit"></span><strong>WebSports</strong></div>
+      <p class="picker-eyebrow">BIENVENIDO A TU CONSOLA DEPORTIVA</p>
+      <h1>¿Cómo quieres<br><span>jugar hoy?</span></h1>
+      <p class="picker-copy">Usa este mismo HTML en el ordenador y en los teléfonos. Elige el modo correspondiente en cada dispositivo.</p>
+      <div class="mode-options">
+        <button id="choose-screen" class="mode-option screen-option" type="button">
+          <span class="mode-icon">🖥️</span>
+          <strong>Pantalla</strong>
+          <small>PC / Televisión · Crear sala y mostrar PIN</small>
+          <span class="mode-cta">Entrar como pantalla →</span>
+        </button>
+        <button id="choose-controller" class="mode-option controller-option" type="button">
+          <span class="mode-icon">📱</span>
+          <strong>Mando</strong>
+          <small>Móvil · Introducir PIN y usar sensores</small>
+          <span class="mode-cta">Entrar como mando →</span>
+        </button>
+      </div>
+      <p class="picker-foot">Un mismo archivo · Hasta 4 mandos · Bolos 3D</p>
+      <p id="mode-picker-status" role="status" aria-live="polite" style="min-height:18px;margin:12px 0 0;color:#b45b54;font-size:12px;font-weight:700"></p>
+    </div>
+  </main>
+
+  <div id="controller-mode" class="controller-mode" hidden>
+<main class="controller-shell">
+    <section id="join-screen" class="join-screen">
+      <div class="mini-logo"><span></span> WebSports</div>
+      <p class="eyebrow">MANDO MÓVIL</p>
+      <h1>Conecta tu<br><span>mando</span></h1>
+      <p class="join-copy">Introduce el PIN numérico de seis cifras que aparece en la consola.</p>
+      <label for="room-input">PIN de la consola</label>
+      <input id="room-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="PIN de seis cifras">
+      <label for="player-name">Nombre (opcional)</label>
+      <input id="player-name" maxlength="18" placeholder="Jugador">
+      <button id="connect-button" class="primary-button">Conectar y activar sensores</button>
+      <p id="join-status" class="join-status">Los sensores pueden requerir permiso y una conexión HTTPS.</p>
+    </section>
+
+    <section id="remote-screen" class="remote-screen" hidden>
+      <header class="remote-header">
+        <div class="player-chip"><span id="player-dot"></span><strong id="player-label">P1</strong></div>
+        <div class="remote-status"><span id="connection-dot"></span><span id="connection-label">Conectando…</span></div>
+        <div id="battery-label" class="battery-label">Batería —</div>
+      </header>
+
+      <div class="sensor-card">
+        <div class="sensor-top"><span>GIROSCOPIO + ACELERÓMETRO</span><span id="sensor-state">Sin activar</span></div>
+        <div class="sensor-readings">
+          <div><small>α</small><strong id="alpha-value">—</strong></div>
+          <div><small>β</small><strong id="beta-value">—</strong></div>
+          <div><small>γ</small><strong id="gamma-value">—</strong></div>
+          <div><small>m/s²</small><strong id="accel-value">—</strong></div>
+        </div>
+        <div class="sensor-actions">
+          <button id="calibrate-button" class="small-button">◎ Centrar puntero</button>
+          <button id="recenter-button" class="small-button subtle">Calibrar</button>
+        </div>
+      </div>
+
+      <div class="remote-main">
+        <div class="dpad-wrap">
+          <div class="dpad-label">CRUCETA</div>
+          <div class="dpad">
+            <button class="dpad-btn up" data-button="up" aria-label="Arriba">▲</button>
+            <button class="dpad-btn left" data-button="left" aria-label="Izquierda">◀</button>
+            <button class="dpad-btn right" data-button="right" aria-label="Derecha">▶</button>
+            <button class="dpad-btn down" data-button="down" aria-label="Abajo">▼</button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        <div class="ab-wrap">
+          <button id="button-b" class="action-button button-b" data-button="b">B</button>
+          <button id="button-a" class="action-button button-a" data-button="a">A</button>
+        </div>
+      </div>
+
+      <div class="remote-bottom">
+        <button id="home-button" class="home-button" data-button="home"><span>⌂</span> HOME</button>
+        <div class="remote-tip">Inclina suavemente el móvil para mover el puntero.</div>
+      </div>
+      <div id="vibration-flash" class="vibration-flash"></div>
+    </section>
+  </main>
+  </div>
+
+<div id="screen-mode" hidden>
+  <div id="three-root" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand-mark"><span class="brand-orbit"></span><span>WebSports</span></div>
+    <div class="topbar-right"><span class="live-dot"></span><span id="server-status">Conectando consola…</span></div>
+  </header>
+
+  <main id="plaza" class="plaza-screen">
+    <section class="plaza-heading">
+      <p class="eyebrow">BIENVENIDO A</p>
+      <h1>Plaza <span>WebSports</span></h1>
+      <p class="subtitle">Elige un deporte y juega con tu móvil como mando.</p>
+    </section>
+
+    <section class="sports-grid" id="sports-grid" aria-label="Deportes">
+      <button class="sport-card" data-sport="tennis" data-available="false"><span class="sport-icon">🎾</span><strong>Tenis</strong><small>Raqueta y reflejos</small><em>Próximamente</em></button>
+      <button class="sport-card available" data-sport="bowling" data-available="true"><span class="sport-icon">🎳</span><strong>Bolos</strong><small>Incluido en esta versión</small><em>Jugar ahora</em></button>
+      <button class="sport-card" data-sport="baseball" data-available="false"><span class="sport-icon">⚾</span><strong>Béisbol</strong><small>Bateo por turnos</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="golf" data-available="false"><span class="sport-icon">⛳</span><strong>Golf</strong><small>Precisión y distancia</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="boxing" data-available="false"><span class="sport-icon">🥊</span><strong>Boxeo</strong><small>Ritmo y esquiva</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="football" data-available="false"><span class="sport-icon">⚽</span><strong>Fútbol</strong><small>Penaltis y tiros libres</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="american-football" data-available="false"><span class="sport-icon">🏈</span><strong>Fútbol americano</strong><small>Pases de quarterback</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="surf" data-available="false"><span class="sport-icon">🏄</span><strong>Surf</strong><small>Equilibrio en las olas</small><em>Próximamente</em></button>
+      <button class="sport-card" data-sport="basketball" data-available="false"><span class="sport-icon">🏀</span><strong>Baloncesto</strong><small>Tiros libres y triples</small><em>Próximamente</em></button>
+    </section>
+
+    <footer class="plaza-footer"><span>1–4 jugadores</span><span>Selecciona una tarjeta con el puntero del mando</span><span>v0.1 · Base jugable</span></footer>
+  </main>
+
+  <aside id="connect-panel" class="connect-panel">
+    <div class="panel-kicker">MANDOS LOCALES</div>
+    <h2>Conecta tus móviles</h2>
+    <div class="pin-layout">
+      <div class="pin-card">
+        <div class="room-code-label">PIN DE CONEXIÓN · 6 CIFRAS</div>
+        <div id="room-code" class="room-code" aria-live="polite">------</div>
+        <p class="muted">En tu teléfono, abre WebSports, elige <strong>Mando</strong> y escribe este número.</p>
+        <div class="pin-actions">
+          <button id="copy-pin" class="secondary-button" type="button">Copiar PIN</button>
+          <button id="refresh-pin" class="secondary-button" type="button">Generar otro PIN</button>
+        </div>
+        <p id="pin-status" class="muted" role="status" aria-live="polite">Conectando con el servidor para generar el PIN…</p>
+      </div>
+    </div>
+    <div class="players-list" id="players-list"><div class="empty-player">Esperando al primer jugador…</div></div>
+    <div class="panel-note">Puedes conectar hasta cuatro mandos. El juego se puede probar también con teclado.</div>
+  </aside>
+
+  <section id="game-layer" class="game-layer" hidden>
+    <div class="game-topbar">
+      <button id="back-to-plaza" class="secondary-button">← Plaza</button>
+      <div><span class="game-overline">WEBSPORTS · DEPORTE 01</span><h2 id="game-title">Bolos</h2></div>
+      <div id="game-player-badge" class="game-player-badge">P1 · Tu turno</div>
+    </div>
+    <div class="game-hud">
+      <div><small>JUGADOR ACTUAL</small><strong id="current-player">P1</strong></div>
+      <div><small>LANZAMIENTO</small><strong id="roll-number">1</strong></div>
+      <div><small>BOLOS DERRIBADOS</small><strong id="pins-count">0 / 10</strong></div>
+      <div><small>MARCADOR</small><strong id="scoreboard">P1: 0</strong></div>
+    </div>
+    <div id="game-message" class="game-message">Inclina el móvil para apuntar y pulsa A para lanzar.</div>
+    <div class="game-help">PC: ← → apuntar · ↑ ↓ potencia · ESPACIO lanzar · ESC volver a Plaza</div>
+  </section>
+
+  <div id="remote-pointers" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script type="module">
+async function startScreenMode() {
+  const screenRoot = document.getElementById('screen-mode');
+  screenRoot.hidden = false;
+  const THREE = await import('three');
+  const CANNON = await import('cannon-es');
+const $ = (id) => document.getElementById(id);
+// The HTML can be opened as a file for a visual preview, but multiplayer rooms
+// Multiplayer PIN rooms require the Node.js + Socket.IO server. Never crash when absent.
+const socketAvailable = typeof window.io === 'function';
+// Desactivamos la conexión automática para registrar TODOS los eventos antes
+// de conectar. Esto evita perder el primer evento "connect" en cargas lentas.
+const socket = socketAvailable
+  ? window.io({ autoConnect: false, transports: ['websocket', 'polling'], reconnection: true, reconnectionAttempts: 8, timeout: 8000 })
+  : { on() { return this; }, emit() { return this; }, connect() { return this; }, get connected() { return false; } };
+
+function showRoomMessage(message) {
+  $('room-code').textContent = '------';
+  $('room-code').setAttribute('aria-label', message);
+  $('room-code').title = message;
+}
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeaf6ff);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 150);
+camera.position.set(0, 7.2, 15.5);
+camera.lookAt(0, 1, -1.6);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('three-root').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9abed8, 2.15));
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+keyLight.position.set(-5, 10, 7);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+scene.add(keyLight);
+const fillLight = new THREE.DirectionalLight(0x9edaff, 0.7);
+fillLight.position.set(6, 5, -4);
+scene.add(fillLight);
+
+const PLAYER_COLORS = { 1: '#2699f5', 2: '#f05a62', 3: '#38b66b', 4: '#e8b92f' };
+const players = new Map();
+const prevButtons = new Map();
+const pointers = new Map();
+let roomInfo = null;
+let currentGame = null;
+let activeSport = 'menu';
+let menuGroup = new THREE.Group();
+scene.add(menuGroup);
+let toastTimer = 0;
+let audioContext = null;
+
+function makeMaterial(color, roughness = 0.65) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.02 });
+}
+
+function makeAvatar(color, index) {
+  const group = new THREE.Group();
+  const skin = makeMaterial(0xf4c9a8, 0.85);
+  const hair = makeMaterial(index % 2 ? 0x4c3429 : 0x332b28, 0.9);
+  const shirt = makeMaterial(color, 0.8);
+  const pants = makeMaterial(0x4d6a86, 0.9);
+  const dark = makeMaterial(0x243b51, 0.7);
+
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 16), shirt);
+  body.position.y = 0.73;
+  body.scale.set(1, 1.15, 0.75);
+  body.castShadow = true;
+  group.add(body);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.33, 24, 18), skin);
+  head.position.y = 1.38;
+  head.scale.set(1, 1.16, 0.9);
+  head.castShadow = true;
+  group.add(head);
+
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.335, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), hair);
+  hairCap.position.set(0, 1.49, -0.01);
+  group.add(hairCap);
+
+  for (const x of [-0.115, 0.115]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), dark);
+    eye.position.set(x, 1.4, 0.286);
+    group.add(eye);
+  }
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), skin);
+  nose.position.set(0, 1.31, 0.31);
+  group.add(nose);
+  const smile = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.018, 0.018), dark);
+  smile.position.set(0, 1.22, 0.3);
+  group.add(smile);
+
+  const legGeometry = new THREE.CylinderGeometry(0.09, 0.1, 0.42, 10);
+  for (const x of [-0.16, 0.16]) {
+    const leg = new THREE.Mesh(legGeometry, pants);
+    leg.position.set(x, 0.24, 0);
+    leg.castShadow = true;
+    group.add(leg);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.3), dark);
+    shoe.position.set(x, 0.05, 0.07);
+    group.add(shoe);
+  }
+  const armGeometry = new THREE.CapsuleGeometry(0.075, 0.35, 4, 8);
+  for (const side of [-1, 1]) {
+    const arm = new THREE.Mesh(armGeometry, shirt);
+    arm.position.set(side * 0.39, 0.78, 0);
+    arm.rotation.z = side * -0.18;
+    arm.castShadow = true;
+    group.add(arm);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), skin);
+    hand.position.set(side * 0.43, 0.52, 0);
+    group.add(hand);
+  }
+
+  const platform = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.1, 32), makeMaterial(0xffffff));
+  platform.position.y = -0.08;
+  platform.receiveShadow = true;
+  group.add(platform);
+  return group;
+}
+
+function buildMenuStage() {
+  menuGroup = new THREE.Group();
+  const stage = new THREE.Mesh(new THREE.CylinderGeometry(4.7, 5.15, 0.22, 64), makeMaterial(0xf9fdff, 0.48));
+  stage.position.set(0, -0.2, -2.0);
+  stage.receiveShadow = true;
+  stage.castShadow = true;
+  menuGroup.add(stage);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.3, 0.035, 10, 100), new THREE.MeshBasicMaterial({ color: 0x8dd3ff, transparent: true, opacity: 0.75 }));
+  ring.rotation.x = Math.PI / 2;
+  ring.position.set(0, -0.065, -2.0);
+  menuGroup.add(ring);
+  const lower = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.35, 0.18, 64), makeMaterial(0xd9efff));
+  lower.position.set(0, -0.38, -2.0);
+  menuGroup.add(lower);
+
+  const playerSlots = [...players.values()].sort((a, b) => a.slot - b.slot);
+  const shown = playerSlots.length ? playerSlots : [1, 2, 3, 4].map((slot) => ({ slot }));
+  const positions = [-2.8, -0.95, 0.95, 2.8];
+  shown.forEach((player, index) => {
+    const slot = player.slot || index + 1;
+    const avatar = makeAvatar(PLAYER_COLORS[slot], slot);
+    avatar.position.set(positions[index], -0.02, -2.0);
+    avatar.scale.setScalar(0.73);
+    avatar.rotation.y = Math.sin(index * 2.1) * 0.08;
+    avatar.userData.floatOffset = index * 1.35;
+    menuGroup.add(avatar);
+  });
+
+  // Soft floating decorative rings in the background.
+  for (let i = 0; i < 6; i++) {
+    const orbit = new THREE.Mesh(new THREE.TorusGeometry(0.35 + i * 0.1, 0.012, 8, 36), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x9ddcff : 0xffffff, transparent: true, opacity: 0.42 }));
+    orbit.position.set(Math.sin(i * 3.2) * 6.8, 1.4 + (i % 3) * 0.6, -4.5 - (i % 2) * 2.2);
+    orbit.rotation.set(i * 0.3, i * 0.5, i * 0.18);
+    menuGroup.add(orbit);
+  }
+  scene.add(menuGroup);
+}
+
+buildMenuStage();
+
+function playTone(kind = 'select') {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext ||= new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+    const config = kind === 'confirm' ? { start: 660, end: 990, duration: 0.13, wave: 'sine' } : { start: 740, end: 860, duration: 0.075, wave: 'sine' };
+    oscillator.type = config.wave;
+    oscillator.frequency.setValueAtTime(config.start, now);
+    oscillator.frequency.exponentialRampToValueAtTime(config.end, now + config.duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + config.duration);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + config.duration + 0.01);
+  } catch (error) {
+    console.warn('Web Audio no disponible:', error);
+  }
+}
+
+function showToast(message) {
+  const toast = $('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function updatePlayersList() {
+  const list = $('players-list');
+  const ordered = [...players.values()].sort((a, b) => a.slot - b.slot);
+  if (!ordered.length) {
+    list.innerHTML = '<div class="empty-player">Esperando al primer jugador…</div>';
+  } else {
+    list.innerHTML = ordered.map((player) => `<div class="player-row"><span class="player-dot" style="background:${PLAYER_COLORS[player.slot]}"></span><span>P${player.slot} · ${escapeHtml(player.name)}</span><small>Conectado</small></div>`).join('');
+  }
+  if (activeSport === 'menu') {
+    scene.remove(menuGroup);
+    buildMenuStage();
+  }
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+}
+
+function updateRemotePointer(playerId, slot, pointer) {
+  let element = pointers.get(playerId);
+  if (!element) {
+    element = document.createElement('div');
+    element.className = 'remote-pointer';
+    element.style.setProperty('--pointer-color', PLAYER_COLORS[slot] || '#2699f5');
+    $('remote-pointers').appendChild(element);
+    pointers.set(playerId, element);
+  }
+  element.style.left = `${pointer.x * innerWidth}px`;
+  element.style.top = `${pointer.y * innerHeight}px`;
+}
+
+function getCurrentPlayers() {
+  return [...players.values()].sort((a, b) => a.slot - b.slot).map((player) => ({ ...player }));
+}
+
+async function startSport(sport) {
+  if (sport !== 'bowling') {
+    showToast('Este deporte llegará en un próximo módulo. Bolos ya está disponible.');
+    playTone('select');
+    return;
+  }
+  if (currentGame) currentGame.dispose();
+  scene.remove(menuGroup);
+  activeSport = sport;
+  $('plaza').hidden = true;
+  $('connect-panel').hidden = true;
+  $('game-layer').hidden = false;
+  $('game-title').textContent = 'Bolos';
+  socket.emit('host:setSport', { sport });
+  playTone('confirm');
+  currentGame = createBowlingGame({
+    THREE,
+    CANNON,
+    scene,
+    camera,
+    getPlayers: getCurrentPlayers,
+    onHud: updateGameHud,
+    onMessage: showToast,
+    onTone: playTone,
+    onVibrate: (playerId, duration) => socket.emit('host:vibrate', { playerId, duration })
+  });
+  currentGame.mount();
+}
+
+function updateGameHud(data) {
+  $('current-player').textContent = data.currentPlayer || 'P1';
+  $('roll-number').textContent = String(data.rollNumber ?? 1);
+  $('pins-count').textContent = `${data.pinsCount ?? 0} / 10`;
+  $('scoreboard').textContent = data.scoreboard || 'P1: 0';
+  $('game-player-badge').textContent = data.badge || 'P1 · Tu turno';
+  $('game-message').textContent = data.message || 'Inclina el móvil para apuntar y pulsa A para lanzar.';
+}
+
+function goToPlaza() {
+  highlightedCard = null;
+  document.querySelectorAll('.sport-card.selected').forEach((node) => node.classList.remove('selected'));
+  if (currentGame) {
+    currentGame.dispose();
+    currentGame = null;
+  }
+  activeSport = 'menu';
+  $('game-layer').hidden = true;
+  $('plaza').hidden = false;
+  $('connect-panel').hidden = false;
+  socket.emit('host:setSport', { sport: 'menu' });
+  buildMenuStage();
+}
+
+let highlightedCard = null;
+function highlightCardAt(x, y) {
+  const target = document.elementFromPoint(x, y);
+  const card = target?.closest?.('.sport-card') || null;
+  if (card === highlightedCard) return card;
+  document.querySelectorAll('.sport-card.selected').forEach((node) => node.classList.remove('selected'));
+  highlightedCard = card;
+  if (card) {
+    card.classList.add('selected');
+    playTone('select');
+  }
+  return card;
+}
+
+function selectCardAt(x, y) {
+  const card = highlightCardAt(x, y);
+  if (!card) {
+    showToast('Apunta el puntero a una tarjeta de deporte.');
+    return;
+  }
+  startSport(card.dataset.sport);
+}
+
+function handleRemoteInput(data) {
+  const { playerId, slot, input } = data;
+  const previous = prevButtons.get(playerId) || {};
+  const current = input.buttons || {};
+  players.set(playerId, {
+    playerId,
+    slot,
+    name: data.name || `Jugador ${slot}`,
+    input
+  });
+  updateRemotePointer(playerId, slot, input.pointer || { x: 0.5, y: 0.5 });
+
+  if (activeSport === 'menu') {
+    const pointer = input.pointer || { x: 0.5, y: 0.5 };
+    highlightCardAt(pointer.x * innerWidth, pointer.y * innerHeight);
+  }
+  if (activeSport === 'menu' && current.a && !previous.a) {
+    selectCardAt((input.pointer?.x ?? 0.5) * innerWidth, (input.pointer?.y ?? 0.5) * innerHeight);
+  }
+  if (current.home && !previous.home && activeSport !== 'menu') goToPlaza();
+  prevButtons.set(playerId, { ...current });
+}
+
+function acceptCreatedRoom(data) {
+  const code = String(data?.code ?? '');
+  if (!/^\d{6}$/.test(code)) {
+    $('server-status').textContent = 'Servidor incompatible';
+    showRoomMessage('El servidor no ha devuelto un PIN de 6 cifras. Sustituye server.js por la versión PIN actualizada.');
+    $('pin-status').textContent = 'Respuesta inválida del servidor. Actualiza server.js y reinicia npm start.';
+    return;
+  }
+  roomInfo = { ...data, code };
+  $('room-code').textContent = code;
+  $('room-code').removeAttribute('aria-label');
+  $('room-code').title = 'PIN de seis cifras para conectar los mandos';
+  $('pin-status').textContent = 'PIN generado. Escríbelo en el móvil para conectar.';
+  $('server-status').textContent = 'Sala lista';
+}
+
+function requestNewRoom() {
+  if (!socketAvailable) {
+    $('pin-status').textContent = 'No se encuentra Socket.IO. Abre esta página desde http://localhost:3000 o HTTPS.';
+    showRoomMessage('Servidor Node.js necesario.');
+    return;
+  }
+  $('room-code').textContent = '······';
+  $('pin-status').textContent = 'Solicitando un PIN aleatorio al servidor…';
+  if (!socket.connected) {
+    $('server-status').textContent = 'Conectando con Node.js…';
+    socket.connect();
+    return; // Al conectar, el evento connect solicitará la sala.
+  }
+  socket.emit('host:createRoom', { origin: location.origin }, (result) => {
+    if (result?.ok && result.code) acceptCreatedRoom(result);
+    else if (result?.error) {
+      $('pin-status').textContent = result.error;
+      $('server-status').textContent = 'No se pudo crear la sala';
+    }
+  });
+}
+
+if (!socketAvailable) {
+  $('server-status').textContent = 'Servidor necesario';
+  showRoomMessage('Inicia Node.js y abre WebSports desde localhost:3000 o HTTPS.');
+  $('pin-status').textContent = 'No se ha cargado Socket.IO. No se pueden generar PIN sin el servidor.';
+}
+
+socket.on('connect', () => {
+  $('server-status').textContent = 'Consola conectada · Generando PIN…';
+  $('room-code').textContent = '······';
+  $('pin-status').textContent = 'Conectado. Pidiendo un PIN aleatorio…';
+  socket.emit('host:createRoom', { origin: location.origin }, (result) => {
+    if (result?.ok && result.code) acceptCreatedRoom(result);
+    else if (result?.error) {
+      $('server-status').textContent = 'No se pudo crear la sala';
+      $('pin-status').textContent = result.error;
+    }
+  });
+});
+socket.on('connect_error', (error) => {
+  $('server-status').textContent = `Error de conexión: ${error.message}`;
+  showRoomMessage('No conecta con Node.js. Comprueba que npm start esté activo.');
+  $('pin-status').textContent = `No se pudo contactar con el servidor: ${error.message}. Comprueba que estás usando el server.js actualizado.`;
+});
+socket.on('room:created', acceptCreatedRoom);
+socket.on('room:players', (list) => {
+  const incoming = new Set(list.map((player) => player.playerId));
+  for (const [playerId, pointer] of pointers.entries()) {
+    if (!incoming.has(playerId)) {
+      pointer.remove();
+      pointers.delete(playerId);
+      prevButtons.delete(playerId);
+      players.delete(playerId);
+    }
+  }
+  // Preserve the most recent input state when the server sends a roster update.
+  for (const player of list) {
+    const existing = players.get(player.playerId);
+    players.set(player.playerId, { ...player, input: existing?.input || { pointer: { x: 0.5, y: 0.5 }, buttons: {} } });
+  }
+  updatePlayersList();
+});
+socket.on('player:input', handleRemoteInput);
+socket.on('player:connected', ({ slot }) => showToast(`Jugador P${slot} conectado`));
+socket.on('player:disconnected', ({ playerId }) => {
+  players.delete(playerId);
+  prevButtons.delete(playerId);
+  pointers.get(playerId)?.remove();
+  pointers.delete(playerId);
+  updatePlayersList();
+  showToast('Un mando se ha desconectado.');
+});
+socket.on('room:closed', () => showToast('La sala se ha cerrado.'));
+
+// Iniciar conexión después de registrar todos los listeners.
+if (socketAvailable) socket.connect();
+
+// A local interaction on the PC unlocks Web Audio on browsers with autoplay restrictions.
+$('plaza').addEventListener('pointerdown', () => {
+  if (audioContext?.state === 'suspended') audioContext.resume();
+  else if (!audioContext) playTone('select');
+}, { once: true });
+
+$('refresh-pin').addEventListener('click', () => requestNewRoom());
+
+$('copy-pin').addEventListener('click', async () => {
+  const pin = $('room-code').textContent.trim();
+  if (!/^\d{6}$/.test(pin)) return showToast('Espera a que se cree la sala.');
+  try {
+    await navigator.clipboard.writeText(pin);
+    showToast('PIN copiado. Escríbelo en el móvil.');
+  } catch {
+    showToast(`PIN de conexión: ${pin}`);
+  }
+});
+$('back-to-plaza').addEventListener('click', goToPlaza);
+document.querySelectorAll('.sport-card').forEach((card) => {
+  card.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.sport-card.selected').forEach((node) => node.classList.remove('selected'));
+    card.classList.add('selected');
+    playTone('select');
+  });
+  card.addEventListener('click', () => startSport(card.dataset.sport));
+});
+
+const keyboard = { left: false, right: false, up: false, down: false };
+window.addEventListener('keydown', (event) => {
+  if (event.repeat) return;
+  if (event.key === 'Escape') {
+    if (activeSport !== 'menu') goToPlaza();
+    return;
+  }
+  if (event.key === 'ArrowLeft') keyboard.left = true;
+  if (event.key === 'ArrowRight') keyboard.right = true;
+  if (event.key === 'ArrowUp') keyboard.up = true;
+  if (event.key === 'ArrowDown') keyboard.down = true;
+  if (currentGame) currentGame.onKeyDown?.(event);
+  else if (event.key === 'Enter') {
+    const selected = document.querySelector('.sport-card.selected') || document.querySelector('[data-sport="bowling"]');
+    if (selected) startSport(selected.dataset.sport);
+  }
+});
+window.addEventListener('keyup', (event) => {
+  if (event.key === 'ArrowLeft') keyboard.left = false;
+  if (event.key === 'ArrowRight') keyboard.right = false;
+  if (event.key === 'ArrowUp') keyboard.up = false;
+  if (event.key === 'ArrowDown') keyboard.down = false;
+  if (currentGame) currentGame.onKeyUp?.(event);
+});
+
+let lastFrame = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.04, (now - lastFrame) / 1000);
+  lastFrame = now;
+  if (activeSport === 'menu') {
+    menuGroup.children.forEach((child) => {
+      if (child.userData.floatOffset != null) child.position.y = -0.02 + Math.sin(now * 0.0015 + child.userData.floatOffset) * 0.045;
+    });
+  }
+  if (currentGame) {
+    const stateBySlot = new Map();
+    for (const player of players.values()) stateBySlot.set(player.slot, player);
+    currentGame.update(dt, stateBySlot, keyboard);
+  }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+window.addEventListener('beforeunload', () => socket.emit('host:closeRoom'));
+
+
+// Módulo de bolos integrado en este mismo HTML.
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+function createBowlingGame({ THREE, CANNON, scene, camera, getPlayers, onHud, onMessage, onTone, onVibrate }) {
+  const group = new THREE.Group();
+  group.name = 'WebSports Bowling';
+  const originalCamera = camera ? {
+    position: camera.position.clone(),
+    quaternion: camera.quaternion.clone(),
+    fov: camera.fov
+  } : null;
+
+  const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0) });
+  world.broadphase = new CANNON.SAPBroadphase(world);
+  world.allowSleep = true;
+  world.solver.iterations = 12;
+  const laneMaterial = new CANNON.Material('lane');
+  const ballPhysicsMaterial = new CANNON.Material('ball');
+  const pinPhysicsMaterial = new CANNON.Material('pin');
+  world.defaultContactMaterial.friction = 0.24;
+  world.defaultContactMaterial.restitution = 0.12;
+  world.addContactMaterial(new CANNON.ContactMaterial(ballPhysicsMaterial, laneMaterial, { friction: 0.19, restitution: 0.12 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(pinPhysicsMaterial, laneMaterial, { friction: 0.38, restitution: 0.07 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(ballPhysicsMaterial, pinPhysicsMaterial, { friction: 0.2, restitution: 0.24 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(pinPhysicsMaterial, pinPhysicsMaterial, { friction: 0.34, restitution: 0.08 }));
+
+  const mats = {
+    lane: new THREE.MeshStandardMaterial({ color: 0xd9a96f, roughness: 0.58 }),
+    edge: new THREE.MeshStandardMaterial({ color: 0x9a6a43, roughness: 0.75 }),
+    gutter: new THREE.MeshStandardMaterial({ color: 0x3c617f, roughness: 0.45, metalness: 0.15 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xf8fbff, roughness: 0.4 }),
+    red: new THREE.MeshStandardMaterial({ color: 0xe94e58, roughness: 0.45 }),
+    blue: new THREE.MeshStandardMaterial({ color: 0x218edc, roughness: 0.3, metalness: 0.08 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x234562, roughness: 0.7 }),
+    line: new THREE.MeshBasicMaterial({ color: 0xf5dfbd })
+  };
+
+  const lane = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.15, 18.5), mats.lane);
+  lane.position.set(0, -0.125, -0.15);
+  lane.receiveShadow = true;
+  lane.castShadow = true;
+  group.add(lane);
+  const laneBase = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.24, 18.75), mats.edge);
+  laneBase.position.set(0, -0.27, -0.15);
+  laneBase.receiveShadow = true;
+  group.add(laneBase);
+
+  const floorBody = new CANNON.Body({ mass: 0, material: laneMaterial });
+  floorBody.addShape(new CANNON.Plane());
+  floorBody.position.set(0, -0.05, 0);
+  floorBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+  world.addBody(floorBody);
+
+  for (const side of [-1, 1]) {
+    const gutter = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.22, 18.6), mats.gutter);
+    gutter.position.set(side * 2.37, -0.04, -0.15);
+    group.add(gutter);
+    const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.25, 18.7), mats.edge);
+    railMesh.position.set(side * 2.59, 0.03, -0.15);
+    group.add(railMesh);
+
+    const railBody = new CANNON.Body({ mass: 0, material: laneMaterial });
+    railBody.addShape(new CANNON.Box(new CANNON.Vec3(0.06, 0.14, 9.35)));
+    railBody.position.set(side * 2.59, 0.03, -0.15);
+    world.addBody(railBody);
+  }
+
+  // Lane guides: decorative arrows and foul line.
+  const foulLine = new THREE.Mesh(new THREE.BoxGeometry(4.36, 0.009, 0.045), mats.line);
+  foulLine.position.set(0, -0.045, 5.2);
+  group.add(foulLine);
+  for (let i = 0; i < 7; i++) {
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.22, 3), mats.line);
+    arrow.rotation.x = Math.PI / 2;
+    arrow.position.set((i - 3) * 0.52, -0.043, 1.5 - Math.abs(i - 3) * 0.45);
+    group.add(arrow);
+  }
+
+  const ballGeometry = new THREE.SphereGeometry(0.255, 28, 20);
+  const ball = new THREE.Mesh(ballGeometry, mats.blue);
+  ball.castShadow = true;
+  ball.receiveShadow = true;
+  group.add(ball);
+  const ballStripe = new THREE.Mesh(new THREE.TorusGeometry(0.258, 0.012, 8, 36), new THREE.MeshStandardMaterial({ color: 0xb9e8ff, roughness: 0.28 }));
+  ballStripe.rotation.x = Math.PI / 2;
+  ball.add(ballStripe);
+
+  const ballBody = new CANNON.Body({
+    mass: 4.8,
+    material: ballPhysicsMaterial,
+    shape: new CANNON.Sphere(0.255),
+    linearDamping: 0.16,
+    angularDamping: 0.12,
+    allowSleep: true
+  });
+  world.addBody(ballBody);
+
+  const pinBodies = [];
+  const pinMeshes = [];
+  const pinInitial = [];
+  const pinHalf = new CANNON.Vec3(0.13, 0.34, 0.13);
+  const pinBodyShape = new CANNON.Box(pinHalf);
+
+  function createPinVisual() {
+    const pin = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.145, 0.62, 16), mats.white);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    pin.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), mats.white);
+    head.position.y = 0.31;
+    head.scale.set(0.92, 0.82, 0.92);
+    head.castShadow = true;
+    pin.add(head);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.12, 0.065, 16), mats.red);
+    band.position.y = 0.19;
+    pin.add(band);
+    const band2 = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.112, 0.045, 16), mats.red);
+    band2.position.y = 0.265;
+    pin.add(band2);
+    return pin;
+  }
+
+  // Standard triangular rack: one pin in front, then rows of two, three and four.
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col <= row; col++) {
+      const x = (col - row / 2) * 0.58;
+      const z = -4.85 - row * 0.61;
+      const body = new CANNON.Body({
+        mass: 0.58,
+        material: pinPhysicsMaterial,
+        linearDamping: 0.08,
+        angularDamping: 0.12,
+        allowSleep: true
+      });
+      body.addShape(pinBodyShape);
+      body.position.set(x, 0.34, z);
+      body.userData = { initialX: x, initialZ: z };
+      world.addBody(body);
+      const mesh = createPinVisual();
+      mesh.position.copy(body.position);
+      group.add(mesh);
+      pinBodies.push(body);
+      pinMeshes.push(mesh);
+      pinInitial.push({ x, z });
+    }
+  }
+
+  // Small back wall and a quiet blue horizon give the lane a finished room-like look.
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.3, 2.2, 0.22), mats.dark);
+  backWall.position.set(0, 0.95, -9.65);
+  group.add(backWall);
+  const backGlow = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.035, 0.04), new THREE.MeshBasicMaterial({ color: 0x78cfff }));
+  backGlow.position.set(0, 1.7, -9.51);
+  group.add(backGlow);
+
+  scene.add(group);
+  if (camera) {
+    camera.position.set(0, 8.2, 13.3);
+    camera.lookAt(0, 0.1, -0.65);
+  }
+
+  let phase = 'aiming'; // aiming -> rolling -> result
+  let activeSlot = 1;
+  let activePlayerId = null;
+  let playerOrder = [];
+  let turnNumber = 1;
+  let elapsed = 0;
+  let stillTime = 0;
+  let resultTimer = 0;
+  let pinsDown = 0;
+  let keyboardLaunch = false;
+  let keyboardAim = 0;
+  let keyboardPower = 0;
+  let previousActiveA = false;
+  let latestAim = 0;
+  let latestPower = 0.65;
+  const scores = new Map();
+  const fixedStep = 1 / 60;
+  const upVector = new CANNON.Vec3(0, 1, 0);
+  const rotatedUp = new CANNON.Vec3();
+
+  function refreshPlayers() {
+    const connected = getPlayers().sort((a, b) => a.slot - b.slot);
+    playerOrder = connected.length ? connected : [{ playerId: 'keyboard', slot: 1, name: 'Jugador 1' }];
+    for (const player of playerOrder) if (!scores.has(player.slot)) scores.set(player.slot, 0);
+    if (!playerOrder.some((player) => player.slot === activeSlot)) {
+      activeSlot = playerOrder[0].slot;
+      const player = playerOrder[0];
+      activePlayerId = player.playerId;
+    }
+  }
+
+  function currentPlayer() {
+    return playerOrder.find((player) => player.slot === activeSlot) || playerOrder[0] || { slot: 1, playerId: 'keyboard', name: 'Jugador 1' };
+  }
+
+  function updateHud(message = 'Inclina el móvil para apuntar y pulsa A para lanzar.') {
+    const current = currentPlayer();
+    const scoreboard = playerOrder.map((player) => `P${player.slot}: ${scores.get(player.slot) || 0}`).join('  ·  ');
+    onHud?.({
+      currentPlayer: `P${current.slot}`,
+      rollNumber: turnNumber,
+      pinsCount: pinsDown,
+      scoreboard: scoreboard || 'P1: 0',
+      badge: `P${current.slot} · ${current.name || 'Tu turno'}`,
+      message
+    });
+  }
+
+  function resetBall() {
+    ballBody.position.set(0, 0.22, 6.15);
+    ballBody.velocity.set(0, 0, 0);
+    ballBody.angularVelocity.set(0, 0, 0);
+    ballBody.quaternion.set(0, 0, 0, 1);
+    ballBody.force.set(0, 0, 0);
+    ballBody.torque.set(0, 0, 0);
+    ballBody.wakeUp();
+    ball.position.copy(ballBody.position);
+    ball.quaternion.set(0, 0, 0, 1);
+  }
+
+  function resetPins() {
+    pinBodies.forEach((body, index) => {
+      const { x, z } = pinInitial[index];
+      body.position.set(x, 0.34, z);
+      body.velocity.set(0, 0, 0);
+      body.angularVelocity.set(0, 0, 0);
+      body.quaternion.set(0, 0, 0, 1);
+      body.force.set(0, 0, 0);
+      body.torque.set(0, 0, 0);
+      body.wakeUp();
+      pinMeshes[index].position.copy(body.position);
+      pinMeshes[index].quaternion.copy(body.quaternion);
+    });
+  }
+
+  function downedPins() {
+    let count = 0;
+    pinBodies.forEach((body) => {
+      body.quaternion.vmult(upVector, rotatedUp);
+      const tilted = rotatedUp.y < 0.76;
+      const displaced = Math.hypot(body.position.x - body.userData.initialX, body.position.z - body.userData.initialZ) > 0.34;
+      if (tilted || displaced || body.position.y < 0.12) count++;
+    });
+    return count;
+  }
+
+  function launch(input = {}) {
+    if (phase !== 'aiming') return;
+    const tilt = input.tilt || { x: 0, y: 0 };
+    const buttons = input.buttons || {};
+    const dpad = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+    const powerPad = (buttons.up ? 1 : 0) - (buttons.down ? 1 : 0);
+    const aim = clamp((Number(tilt.x) || 0) / 52 + dpad * 0.16 + keyboardAim, -0.9, 0.9);
+    const tiltPower = clamp(Math.abs(Number(tilt.y) || 0) / 46, 0, 1);
+    const motionBonus = clamp((Number(input.accelerationMagnitude) || 0) / 28, 0, 0.06);
+    const power = clamp(0.57 + tiltPower * 0.39 + motionBonus + powerPad * 0.055 + keyboardPower, 0.5, 1.08);
+    const speed = 8.6 + power * 5.2;
+
+    resetBall();
+    ballBody.velocity.set(aim * 2.45, 0, -speed);
+    ballBody.angularVelocity.set(-speed * 0.22, 0, aim * 2.4);
+    ballBody.wakeUp();
+    latestAim = aim;
+    latestPower = power;
+    phase = 'rolling';
+    elapsed = 0;
+    stillTime = 0;
+    pinsDown = 0;
+    onTone?.('confirm');
+    if (activePlayerId) onVibrate?.(activePlayerId, 35);
+    updateHud(`Lanzamiento de P${activeSlot}: ¡a por los bolos!`);
+  }
+
+  function finishRoll() {
+    pinsDown = downedPins();
+    phase = 'result';
+    resultTimer = 0;
+    scores.set(activeSlot, (scores.get(activeSlot) || 0) + pinsDown);
+    updateHud(pinsDown === 10 ? '¡Pleno! Has derribado los diez bolos.' : `Has derribado ${pinsDown} de 10 bolos.`);
+    onTone?.('select');
+    if (activePlayerId) onVibrate?.(activePlayerId, pinsDown === 10 ? 90 : 45);
+  }
+
+  function nextTurn() {
+    const index = Math.max(0, playerOrder.findIndex((player) => player.slot === activeSlot));
+    const next = playerOrder[(index + 1) % playerOrder.length] || playerOrder[0];
+    activeSlot = next.slot;
+    activePlayerId = next.playerId;
+    turnNumber++;
+    resetPins();
+    resetBall();
+    phase = 'aiming';
+    elapsed = 0;
+    stillTime = 0;
+    resultTimer = 0;
+    pinsDown = 0;
+    previousActiveA = false;
+    updateHud(`Turno de P${activeSlot}. Inclina para apuntar y pulsa A.`);
+  }
+
+  function mount() {
+    refreshPlayers();
+    activeSlot = playerOrder[0]?.slot || 1;
+    activePlayerId = playerOrder[0]?.playerId || 'keyboard';
+    resetBall();
+    updateHud(`Turno de P${activeSlot}. Inclina para apuntar y pulsa A.`);
+    onMessage?.('Bolos listo. Sujeta el móvil con seguridad, inclina para apuntar y pulsa A para lanzar.');
+  }
+
+  function update(dt, stateBySlot, keyboard) {
+    refreshPlayers();
+    const player = currentPlayer();
+    activePlayerId = player.playerId;
+    const input = stateBySlot.get(activeSlot)?.input || {};
+    const buttons = input.buttons || {};
+
+    if (phase === 'aiming') {
+      const dpadAim = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+      keyboardAim = (keyboard.right ? 0.14 : 0) - (keyboard.left ? 0.14 : 0);
+      keyboardPower = (keyboard.up ? 0.035 : 0) - (keyboard.down ? 0.035 : 0);
+      latestAim = clamp((Number(input.tilt?.x) || 0) / 52 + dpadAim * 0.16 + keyboardAim, -0.9, 0.9);
+      const powerPad = (buttons.up ? 1 : 0) - (buttons.down ? 1 : 0);
+      latestPower = clamp(0.57 + clamp(Math.abs(Number(input.tilt?.y) || 0) / 46, 0, 1) * 0.39 + powerPad * 0.055 + keyboardPower, 0.5, 1.05);
+      const pressedA = Boolean(buttons.a) && !previousActiveA;
+      if (pressedA || keyboardLaunch) {
+        keyboardLaunch = false;
+        launch(input);
+      }
+    }
+    previousActiveA = Boolean(buttons.a);
+
+    if (phase === 'rolling') {
+      elapsed += dt;
+      world.step(fixedStep, dt, 4);
+      ball.position.copy(ballBody.position);
+      ball.quaternion.copy(ballBody.quaternion);
+      pinBodies.forEach((body, index) => {
+        pinMeshes[index].position.copy(body.position);
+        pinMeshes[index].quaternion.copy(body.quaternion);
+      });
+      const speed = ballBody.velocity.length();
+      if (speed < 0.34 && elapsed > 1.8) stillTime += dt;
+      else stillTime = 0;
+      // Let the rack finish falling after the ball has passed it before counting pins.
+      const clearedRack = ballBody.position.z < -8.0 && elapsed > 2.9;
+      if (elapsed > 6.5 || stillTime > 0.9 || clearedRack) finishRoll();
+    }
+
+    if (phase === 'result') {
+      resultTimer += dt;
+      if (resultTimer > 2.6) nextTurn();
+    }
+
+    if (phase === 'aiming') {
+      // Small preview movement makes the ball respond before the player launches.
+      ball.position.x = latestAim * 0.55;
+      ball.position.y = 0.22;
+      ball.position.z = 6.15;
+    }
+  }
+
+  function onKeyDown(event) {
+    if (event.code === 'Space') {
+      event.preventDefault();
+      keyboardLaunch = true;
+    }
+  }
+  function onKeyUp(event) {
+    if (event.code === 'Space') keyboardLaunch = false;
+  }
+
+  function dispose() {
+    scene.remove(group);
+    world.bodies.slice().forEach((body) => world.removeBody(body));
+    group.traverse((object) => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        if (Array.isArray(object.material)) object.material.forEach((material) => material.dispose());
+        else object.material.dispose();
+      }
+    });
+    if (camera && originalCamera) {
+      camera.position.copy(originalCamera.position);
+      camera.quaternion.copy(originalCamera.quaternion);
+      camera.fov = originalCamera.fov;
+      camera.updateProjectionMatrix();
+    }
+  }
+
+  return { mount, update, onKeyDown, onKeyUp, dispose };
+}
+}
+window.startScreenMode = startScreenMode;
+</script>
+<script>
+function startControllerMode() {
+const controllerRoot = document.getElementById('controller-mode');
+const $ = (id) => controllerRoot.querySelector(`#${id}`);
+const params = new URLSearchParams(location.search);
+const roomInput = $('room-input');
+roomInput.addEventListener('input', () => { roomInput.value = roomInput.value.replace(/\D/g, '').slice(0, 6); });
+if (params.get('room')) roomInput.value = params.get('room').replace(/\D/g, '').slice(0, 6);
+
+const joinScreen = $('join-screen');
+const remoteScreen = $('remote-screen');
+const joinStatus = $('join-status');
+const connectButton = $('connect-button');
+const buttonState = { a: false, b: false, up: false, down: false, left: false, right: false, home: false };
+const sensor = {
+  active: false,
+  alpha: null, beta: null, gamma: null,
+  baseAlpha: null, baseBeta: null, baseGamma: null,
+  tiltX: 0, tiltY: 0,
+  pointerX: 0.5, pointerY: 0.5,
+  acceleration: { x: 0, y: 0, z: 0 },
+  accelerationMagnitude: 0,
+  accelerationSource: 'unavailable',
+  gravity: { x: 0, y: 0, z: 0 },
+  gravityReady: false,
+  battery: null
+};
+
+let socket = null;
+let joined = false;
+let playerId = null;
+let lastSend = 0;
+let batteryHandle = null;
+
+function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+function angleDelta(value, base) {
+  if (value == null || base == null) return 0;
+  let delta = value - base;
+  while (delta > 180) delta -= 360;
+  while (delta < -180) delta += 360;
+  return delta;
+}
+function setJoinMessage(message, error = false) {
+  joinStatus.textContent = message;
+  joinStatus.classList.toggle('error', error);
+}
+function setConnectionStatus(online, text) {
+  $('connection-label').textContent = text;
+  $('connection-dot').parentElement.classList.toggle('online', online);
+}
+function updateReadings() {
+  $('alpha-value').textContent = sensor.alpha == null ? '—' : `${Math.round(sensor.alpha)}°`;
+  $('beta-value').textContent = sensor.beta == null ? '—' : `${Math.round(sensor.beta)}°`;
+  $('gamma-value').textContent = sensor.gamma == null ? '—' : `${Math.round(sensor.gamma)}°`;
+  $('accel-value').textContent = sensor.accelerationSource === 'unavailable' ? '—' : sensor.accelerationMagnitude.toFixed(1);
+}
+function calibrate() {
+  if (sensor.alpha == null || sensor.beta == null || sensor.gamma == null) {
+    sensor.pointerX = 0.5;
+    sensor.pointerY = 0.5;
+    setJoinMessage('En cuanto el móvil detecte orientación, pulsa Centrar puntero otra vez.');
+    return;
+  }
+  sensor.baseAlpha = sensor.alpha;
+  sensor.baseBeta = sensor.beta;
+  sensor.baseGamma = sensor.gamma;
+  sensor.tiltX = 0;
+  sensor.tiltY = 0;
+  sensor.pointerX = 0.5;
+  sensor.pointerY = 0.5;
+}
+
+async function requestSensorPermissions() {
+  if (!window.isSecureContext) {
+    setJoinMessage('Esta dirección no es HTTPS. El mando se conectará, pero el navegador puede bloquear los sensores.', true);
+    return false;
+  }
+
+  const permissionRequests = [];
+  try {
+    // Call both APIs in the original tap handler, before awaiting either one.
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      permissionRequests.push(DeviceOrientationEvent.requestPermission());
+    }
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+      permissionRequests.push(DeviceMotionEvent.requestPermission());
+    }
+    const results = await Promise.all(permissionRequests);
+    if (results.some((result) => result !== 'granted')) {
+      setJoinMessage('Permiso de sensores denegado. Puedes jugar con los botones táctiles.', true);
+      return false;
+    }
+  } catch (error) {
+    console.warn('Permiso de sensores:', error);
+    setJoinMessage('El permiso de sensores no se ha concedido. Puedes seguir usando los botones.', true);
+    return false;
+  }
+
+  window.addEventListener('deviceorientation', onOrientation, true);
+  window.addEventListener('devicemotion', onMotion, true);
+  sensor.active = true;
+  $('sensor-state').textContent = 'Activo';
+  $('sensor-state').style.color = '#37a879';
+  return true;
+}
+
+function onOrientation(event) {
+  sensor.alpha = Number.isFinite(event.alpha) ? event.alpha : null;
+  sensor.beta = Number.isFinite(event.beta) ? event.beta : null;
+  sensor.gamma = Number.isFinite(event.gamma) ? event.gamma : null;
+
+  if (sensor.baseBeta == null && sensor.beta != null) {
+    sensor.baseAlpha = sensor.alpha;
+    sensor.baseBeta = sensor.beta;
+    sensor.baseGamma = sensor.gamma;
+  }
+
+  sensor.tiltX = clamp(angleDelta(sensor.gamma, sensor.baseGamma), -55, 55);
+  sensor.tiltY = clamp(angleDelta(sensor.beta, sensor.baseBeta), -55, 55);
+
+  // Phone tilt is also the remote pointer. The center is the calibration pose.
+  sensor.pointerX = clamp(0.5 + sensor.tiltX / 100, 0.02, 0.98);
+  sensor.pointerY = clamp(0.5 - sensor.tiltY / 100, 0.02, 0.98);
+  updateReadings();
+}
+
+function onMotion(event) {
+  const direct = event.acceleration;
+  const withGravity = event.accelerationIncludingGravity;
+  const directIsUsable = direct && [direct.x, direct.y, direct.z].some(Number.isFinite);
+
+  if (directIsUsable) {
+    sensor.acceleration = {
+      x: Number.isFinite(direct.x) ? direct.x : 0,
+      y: Number.isFinite(direct.y) ? direct.y : 0,
+      z: Number.isFinite(direct.z) ? direct.z : 0
+    };
+    sensor.accelerationSource = 'direct';
+  } else if (withGravity && [withGravity.x, withGravity.y, withGravity.z].some(Number.isFinite)) {
+    // Fallback: estimate gravity with a slow low-pass filter and subtract it.
+    const raw = {
+      x: Number.isFinite(withGravity.x) ? withGravity.x : 0,
+      y: Number.isFinite(withGravity.y) ? withGravity.y : 0,
+      z: Number.isFinite(withGravity.z) ? withGravity.z : 0
+    };
+    const smoothing = 0.08;
+    if (!sensor.gravityReady) {
+      sensor.gravity = { ...raw };
+      sensor.gravityReady = true;
+    } else {
+      for (const axis of ['x', 'y', 'z']) sensor.gravity[axis] += (raw[axis] - sensor.gravity[axis]) * smoothing;
+    }
+    sensor.acceleration = {
+      x: raw.x - sensor.gravity.x,
+      y: raw.y - sensor.gravity.y,
+      z: raw.z - sensor.gravity.z
+    };
+    sensor.accelerationSource = 'derived';
+  }
+
+  const { x, y, z } = sensor.acceleration;
+  sensor.accelerationMagnitude = Math.hypot(x, y, z);
+  updateReadings();
+}
+
+function setButton(name, pressed) {
+  if (!(name in buttonState)) return;
+  buttonState[name] = pressed;
+  const button = controllerRoot.querySelector(`[data-button="${name}"]`);
+  if (button) button.classList.toggle('pressed', pressed);
+  sendInput(true);
+}
+
+function wireButton(button, name) {
+  button.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    button.setPointerCapture?.(event.pointerId);
+    setButton(name, true);
+  });
+  const release = (event) => {
+    event.preventDefault();
+    setButton(name, false);
+  };
+  button.addEventListener('pointerup', release);
+  button.addEventListener('pointercancel', release);
+  button.addEventListener('lostpointercapture', () => setButton(name, false));
+  button.addEventListener('contextmenu', (event) => event.preventDefault());
+}
+
+controllerRoot.querySelectorAll('[data-button]').forEach((button) => wireButton(button, button.dataset.button));
+$('calibrate-button').addEventListener('click', calibrate);
+$('recenter-button').addEventListener('click', calibrate);
+
+function getBattery() {
+  if (!navigator.getBattery) return;
+  navigator.getBattery().then((battery) => {
+    const update = () => {
+      sensor.battery = Math.round(battery.level * 100);
+      $('battery-label').textContent = `Batería ${sensor.battery}%`;
+    };
+    update();
+    battery.addEventListener('levelchange', update);
+    batteryHandle = battery;
+  }).catch(() => {});
+}
+
+function sendInput(force = false) {
+  if (!socket || !joined || !socket.connected) return;
+  const now = performance.now();
+  if (!force && now - lastSend < 32) return;
+  lastSend = now;
+  // D-pad can move the cursor too, which also makes the menu usable without sensors.
+  const nudge = 0.012;
+  if (buttonState.left) sensor.pointerX = clamp(sensor.pointerX - nudge, 0.02, 0.98);
+  if (buttonState.right) sensor.pointerX = clamp(sensor.pointerX + nudge, 0.02, 0.98);
+  if (buttonState.up) sensor.pointerY = clamp(sensor.pointerY - nudge, 0.02, 0.98);
+  if (buttonState.down) sensor.pointerY = clamp(sensor.pointerY + nudge, 0.02, 0.98);
+
+  socket.emit('controller:input', {
+    orientation: { alpha: sensor.alpha, beta: sensor.beta, gamma: sensor.gamma },
+    tilt: { x: sensor.tiltX, y: sensor.tiltY },
+    acceleration: sensor.acceleration,
+    accelerationMagnitude: sensor.accelerationMagnitude,
+    accelerationSource: sensor.accelerationSource,
+    pointer: { x: sensor.pointerX, y: sensor.pointerY },
+    buttons: { ...buttonState },
+    battery: sensor.battery
+  });
+}
+
+function connectSocket(code, name) {
+  socket = window.io({ autoConnect: false, transports: ['websocket', 'polling'] });
+  socket.on('connect', () => {
+    setConnectionStatus(false, 'Uniendo…');
+    socket.emit('player:join', { code, name });
+  });
+  socket.on('disconnect', () => {
+    joined = false;
+    setConnectionStatus(false, 'Desconectado');
+  });
+  socket.on('connect_error', (error) => {
+    setJoinMessage(`No se pudo conectar: ${error.message}`, true);
+    connectButton.disabled = false;
+    connectButton.textContent = 'Conectar y activar sensores';
+  });
+  socket.on('player:joined', (data) => {
+    joined = true;
+    playerId = data.playerId;
+    controllerRoot.style.setProperty('--player', data.color);
+    $('player-dot').style.background = data.color;
+    $('player-label').textContent = `P${data.slot}`;
+    setConnectionStatus(true, 'Conectado');
+    joinScreen.hidden = true;
+    remoteScreen.hidden = false;
+    getBattery();
+    setTimeout(() => { calibrate(); sendInput(true); }, 80);
+  });
+  socket.on('player:joinError', (data) => {
+    joined = false;
+    setJoinMessage(data.message, true);
+    socket.disconnect();
+    connectButton.disabled = false;
+    connectButton.textContent = 'Conectar y activar sensores';
+  });
+  socket.on('controller:vibrate', ({ duration }) => {
+    const ms = clamp(Number(duration) || 30, 0, 500);
+    if (navigator.vibrate) navigator.vibrate(ms);
+    const flash = $('vibration-flash');
+    flash.classList.remove('pulse');
+    void flash.offsetWidth;
+    flash.classList.add('pulse');
+  });
+  socket.on('room:closed', () => {
+    joined = false;
+    setConnectionStatus(false, 'Sala cerrada');
+    setJoinMessage('La consola ha cerrado la sala. Vuelve a elegir Mando e introduce el PIN que aparece en la consola.', true);
+    remoteScreen.hidden = true;
+    joinScreen.hidden = false;
+    connectButton.disabled = false;
+    connectButton.textContent = 'Conectar y activar sensores';
+  });
+  socket.connect();
+}
+
+connectButton.addEventListener('click', async () => {
+  const code = roomInput.value.replace(/\D/g, '').slice(0, 6);
+  if (code.length !== 6) {
+    setJoinMessage('Escribe las seis cifras del PIN que aparece en la consola.', true);
+    return;
+  }
+  if (typeof window.io !== 'function') {
+    setJoinMessage('Para conectar el mando, abre WebSports desde el servidor Node.js (no con doble clic).', true);
+    return;
+  }
+  const name = $('player-name').value.trim().slice(0, 18);
+  connectButton.disabled = true;
+  connectButton.textContent = 'Activando…';
+  await requestSensorPermissions();
+  connectSocket(code, name);
+  connectButton.textContent = 'Conectando…';
+});
+
+setInterval(() => sendInput(false), 32);
+window.addEventListener('pagehide', () => {
+  for (const name of Object.keys(buttonState)) buttonState[name] = false;
+  if (socket) socket.disconnect();
+  if (batteryHandle) batteryHandle.removeEventListener('levelchange', () => {});
+});
+}
+window.startControllerMode = startControllerMode;
+</script>
+
+<script>
+(() => {
+  const boot = () => {
+    const picker = document.getElementById('mode-picker');
+    const screenButton = document.getElementById('choose-screen');
+    const controllerButton = document.getElementById('choose-controller');
+    const screenMode = document.getElementById('screen-mode');
+    const controllerMode = document.getElementById('controller-mode');
+    const status = document.getElementById('mode-picker-status');
+    if (!picker || !screenButton || !controllerButton || !screenMode || !controllerMode) {
+      console.error('WebSports: no se encontró el selector de modo.');
+      return;
+    }
+
+    let choosing = false;
+    const showPicker = (message = '') => {
+      picker.hidden = false;
+      screenMode.hidden = true;
+      controllerMode.hidden = true;
+      if (status) status.textContent = message;
+      choosing = false;
+      screenButton.disabled = false;
+      controllerButton.disabled = false;
+      screenButton.style.opacity = '';
+      controllerButton.style.opacity = '';
+    };
+
+    const selectMode = async (mode) => {
+      if (choosing) return;
+      choosing = true;
+      screenButton.disabled = true;
+      controllerButton.disabled = true;
+      if (status) status.textContent = '';
+
+      try {
+        if (mode === 'screen') {
+          if (typeof window.startScreenMode !== 'function') {
+            throw new Error('No se pudo cargar el módulo 3D. Abre WebSports desde el servidor Node.js (http://localhost:3000), no mediante doble clic.');
+          }
+          controllerMode.hidden = true;
+          screenMode.hidden = false;
+          await window.startScreenMode();
+          picker.hidden = true;
+        } else {
+          if (typeof window.startControllerMode !== 'function') {
+            throw new Error('No se pudo cargar el mando. Recarga la página e inténtalo de nuevo.');
+          }
+          screenMode.hidden = true;
+          controllerMode.hidden = false;
+          window.startControllerMode();
+          picker.hidden = true;
+          if (!controllerMode.querySelector('.mode-back')) {
+            const back = document.createElement('button');
+            back.className = 'mode-back';
+            back.type = 'button';
+            back.textContent = '← Cambiar modo';
+            back.addEventListener('click', () => location.href = location.pathname);
+            controllerMode.appendChild(back);
+          }
+        }
+      } catch (error) {
+        console.error('WebSports: error al elegir modo:', error);
+        showPicker(error && error.message ? error.message : 'No se pudo iniciar este modo. Comprueba el servidor y vuelve a intentarlo.');
+      }
+    };
+
+    screenButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      selectMode('screen');
+    });
+    controllerButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      selectMode('controller');
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('mode') === 'controller') selectMode('controller');
+    else if (params.get('mode') === 'screen') selectMode('screen');
+  };
+
+  // Wait until deferred ES modules (Three.js) have had a chance to register
+  // window.startScreenMode before allowing the user to enter Screen mode.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
